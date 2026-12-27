@@ -1,0 +1,107 @@
+NOTICE
+
+Warehouse Management System (WAWI): archived team project of the course
+Software-Praktikum (SWP), TH Köln (Technische Hochschule Köln), summer
+semester 2019.
+
+This file states the terms of each part of the repository, the code of third
+parties the sources rely on, and the edits made to the files taken over.
+
+
+1. Terms by path
+
+  src/Bootloader/               No licence. Supplied by the organisers of the
+  src/ComponentController/      course: its design document (WAWI Grobentwurf,
+  src/WAWIDBModel/              version 6.0 of 20 March 2019, sections 3.1 to
+                                3.3) says that they implement these three
+                                components, 26 of the 65 Java files. The icons
+                                under src/Bootloader/src/wawi/gui/bootloader/
+                                gui/resources/ came with the project; their
+                                origin is not recorded.
+
+  src/AdminGUI/                 No licence. One empty frame class each, whose
+  src/LagerhalterGUI/           author is not recorded: the author tag in the
+  src/SachbearbeiterGUI/        project's own copy names the same person as in
+                                the entity classes in src/WAWIDBModel/, while
+                                the design document leaves these components to
+                                the student teams (3.4.1, 3.7.1 and 3.10.1).
+
+  The other folders of src/     No licence. Made by the student team of the
+  docs/WAWI_Kunde_AF_           course in 2019, of which Mert Torun was a
+  Tabelle.pdf                   member. The interfaces of the three
+  docs/WAWI_Kunde_CD.pdf        data-management (Verwaltung) components were
+                                given by the design document.
+
+  pom.xml                       No licence. It is not among the kept files of
+                                the project, and its author is not recorded.
+
+The copyright in all these files lies with those who wrote them. This repository
+gives no licence for them, so the SPDX License List has no identifier for them;
+what the law itself permits stays permitted.
+
+  README.md, SECURITY.md,       MIT License, LICENSES/MIT.txt. Written in 2026
+  CONTRIBUTING.md, NOTICE,      for this repository; not part of the project
+  CITATION.cff, .editorconfig,  of 2019. Copyright 2026 Mert Torun. The
+  .gitattributes, .gitignore,   licence covers these files and no others.
+  .gitleaks.toml,
+  .markdownlint.jsonc,
+  .github/, .githooks/,
+  docs/render.sh,
+  docs/social_*
+
+  LICENSES/MIT.txt              The text of that licence, with the copyright
+                                line for the files of the group above.
+
+Earlier states. The first public states of this repository, from July 2026 on,
+and its release v1.0.0 carried a file LICENSE with the MIT License in the name
+of Mert Torun alone. It gave no right to the work of others, which only those
+who wrote it can license. It stays valid for what he wrote alone.
+
+Names. The other members of the team are not named in the present state of this
+repository, because that is for each of them to decide. A member who wants to
+be named, objects to the publication or wants a part removed can write to Mert
+Torun; https://mtorun0x7cd.com/contact says how.
+
+
+2. Code of third parties
+
+The build in pom.xml takes Beans Binding, EclipseLink, MySQL Connector/J, the
+JAXB API and runtime, and JUnit as dependencies. None of them is part of this
+repository, and each keeps its own licence.
+
+
+3. Edits to the files taken over
+
+The repository was set up in July 2026 from the files of 2019. The edits made
+before it was published were found on 23 December 2026 by comparing every file
+with the project's own copy. Apart from the edits listed here, the files under
+src/ differ from it at most in their line endings:
+
+  src/                          The @author tags of 28 of the 65 Java files
+                                were replaced by the name of Mert Torun. In
+                                the project's own copy one of them names him,
+                                one names him together with another member of
+                                the team, and 26 carry the user names of
+                                others. After the publication the tags were
+                                put right: the 23 in src/Bootloader/ and
+                                src/WAWIDBModel/ name the organisers of the
+                                course, the 3 in the empty frame classes say
+                                that the author is not recorded, one names
+                                him, and one names him and another member. The
+                                user names are left out, because that is for
+                                each of these people to decide.
+  src/WAWIDBModel/src/META-INF/ Both persistence units point to a local
+  persistence.xml               database with demo credentials instead of the
+                                database server of the university, name the
+                                current driver class, and have two properties
+                                by which each run drops and creates the tables.
+  docs/WAWI_Kunde_AF_           The author field of the file metadata was
+  Tabelle.pdf                   emptied; the text is unchanged.
+
+After it was published:
+
+  pom.xml                       The project description was reworded, the
+                                student team was added to the developers, and
+                                the licenses element, which declared the MIT
+                                License, was replaced by a comment pointing to
+                                this file.

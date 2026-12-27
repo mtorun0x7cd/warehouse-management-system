@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: Warehouse Management System (WAWI)
+message: If you refer to this project, please cite it using the metadata below.
+type: software
+abstract: >-
+  A multi-tier Java Swing desktop application for catalogue browsing,
+  customer orders, and messages to the clerk in a warehouse management
+  domain, with role-based component activation, a component-based MVC
+  architecture, and JPA persistence over MySQL. Developed by a student team
+  at TH Köln on components supplied by the organisers of the course.
+authors:
+  - given-names: Mert
+    family-names: Torun
+    email: info@mtorun0x7cd.com
+    affiliation: Technische Hochschule Köln
+    orcid: https://orcid.org/0009-0003-7932-9043
+  - name: "Student team of the course Software-Praktikum (SWP), TH Köln, summer semester 2019"
+# No license key: this repository gives no licence for the sources, and the MIT
+# License covers only the files written in 2026; NOTICE maps each path to its terms.
+repository-code: https://github.com/mtorun0x7cd/warehouse-management-system
+url: https://github.com/mtorun0x7cd/warehouse-management-system
+keywords:
+  - warehouse-management
+  - java
+  - swing
+  - jpa
+  - eclipselink
+  - mysql
+  - mvc
+  - component-based-architecture
+  - student-project
