@@ -31,6 +31,9 @@ Each defect below was found by reading the sources as kept in this repository, n
 - **Three of the four roles cannot be used.** The `IActivateComponentImpl` classes of `AdminSteuerung`, `LagerhalterSteuerung` and `SachbearbeiterSteuerung` throw `UnsupportedOperationException` in each of their four methods.
 - **The password is never checked.** `LoginGUI` creates the password field `jptxtPasswort`, and no code reads what is typed into it.
 - **Both persistence units drop the tables.** `WAWIDBDEVPU` and `WAWIDBPRODPU` in `persistence.xml` set `eclipselink.ddl-generation` to `drop-and-create-tables`; see [Database Setup](#database-setup). The setting was added for this repository in 2026 and is not in the project's own file.
+- **Prices lose their decimal places.** The entities state no scale for their amounts, so the tables made under that setting store whole numbers: 9.99 becomes 10. [Database Setup](#database-setup) gives a command that puts the decimal places back.
+- **Removing a product from a new order can remove another one.** The order window `NeueBestellung` takes the chosen product out of the list on the screen, but out of the order it takes the second-to-last entry, or none if the order holds only one product. The order that is placed can therefore differ from the one shown.
+- **An order can be placed without a product.** Neither the order window nor `neueBestellungAnlegen` checks that the order holds one.
 - **The first customer login of each run fails.** It opens the database, which under that setting drops and creates the tables, and then looks for the user ID in `kunde`, which no code of the application fills; [Build & Run](#build--run) says what to enter.
 
 ## Context
@@ -221,6 +224,14 @@ Provision the database expected by the defaults:
 mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS wawidb;"
 ```
 
+The tables made this way store amounts without decimal places. To keep the cents, run this after the first customer login of each run, before you enter a product:
+
+```bash
+mysql -u root -p wawidb -e "
+  ALTER TABLE produkt MODIFY nettopreis DECIMAL(10,2);
+  ALTER TABLE bestellung MODIFY gesamtnetto DECIMAL(10,2), MODIFY gesamtbrutto DECIMAL(10,2);"
+```
+
 ### Build & Run
 
 The build is driven by Maven. The assembly plugin produces a self-contained executable JAR whose manifest entry point is `wawi.gui.bootloader.gui.LoginGUI`:
@@ -230,7 +241,9 @@ mvn clean package
 java -jar target/warehouse-management-system-1.0.0-jar-with-dependencies.jar
 ```
 
-The first customer login of each run drops and creates the tables and fails, because they are empty: leave the application running, enter a row in `kunde`, and log in with its `kid` as the user ID. An order also needs one row each in `kategorie`, `lager` and `lagerort`, and in `produkt` an active product with stock.
+The first customer login of each run drops and creates the tables and fails, because they are empty: leave the application running, enter a row in `kunde`, and log in with its `kid` as the user ID. An order also needs one row each in `kategorie`, `lager` and `lagerort`, and in `produkt` an active product with stock. The two address fields of an order take only the letters a to z, digits and spaces; a full stop, a hyphen, an umlaut or an ß is refused.
+
+Each start logs a `ClassNotFoundException` for the Nimbus look and feel, whose old package name Java 11 no longer has. This is expected and harmless: the window opens with the default look.
 
 `mvn clean package` runs the JUnit tests, which require a reachable MySQL instance matching `WAWIDBDEVPU`. To build without a database, skip the tests:
 
